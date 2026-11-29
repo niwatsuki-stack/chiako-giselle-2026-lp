@@ -202,7 +202,8 @@
   @media (min-width: 768px) { .th-invite__h { font-size: 32px; } }
   .th-invite__p { max-width: 37em; margin: 18px auto 0; font-size: 15px; line-height: 2.05; color: var(--th-ink-2); }
   @media (min-width: 768px) { .th-invite__p { font-size: 16px; } }
-  .th-invite__dates { display: inline-grid; gap: 6px; margin: 26px auto 30px; padding: 14px 4px 0; border-top: 1px solid rgba(156,122,54,0.55); }
+  /* 段ごと1行を取る（inline-grid だと、行が短い日に、下のボタンが右に並んでしまう） */
+  .th-invite__dates { display: grid; width: fit-content; max-width: 100%; gap: 6px; margin: 26px auto 30px; padding: 14px 4px 0; border-top: 1px solid rgba(156,122,54,0.55); }
   .th-invite__dates > div { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; column-gap: 12px; }
   .th-invite__dates dt { font-size: 12px; letter-spacing: 0.06em; color: var(--th-gold-on-ivory); }
   .th-invite__dates dd { margin: 0; font-size: 15px; letter-spacing: 0.04em; color: var(--th-ink); }
@@ -210,6 +211,8 @@
   .th-invite__pair { display: block; }
   /* 締切の日付だけ、深紅で立てる（3つの日付のうち、いま一番大事な行） */
   .th-invite__due dd { color: var(--p-acc, #8E1F3A); font-weight: 500; }
+  /* 受付の区切りの日で入れ替わる段（ページの下の台本が、日本の日付で hidden を付け外しする）。日付の段が出ない日は、文とボタンの間を空ける */
+  .th-invite__p--solo { margin-bottom: 30px; }
   @media (max-width: 767px) { .th-invite__dates { gap: 10px; } .th-invite__dates > div { flex-direction: column; align-items: center; } .th-invite__dates dt { line-height: 1.5; } }
   @media (min-width: 768px) { .th-invite__pair { text-align: left; } }
   /* 768px〜: 見出し（右そろえ）と日付（左そろえ）を、1本の縦の線でそろえる */
@@ -466,13 +469,21 @@
     <span class="th-seal" aria-hidden="true"></span>
     <p class="th-kicker th-kicker--ink" lang="en">CALL FOR DANCERS</p>
     <h2 id="call-title" class="th-invite__h"><span class="sb-nb">コール・ド・バレエ</span>、一般公募<span class="sb-kuten">。</span></h2>
-    <p class="th-invite__p">プロローグと<wbr>第1幕を<wbr>中心とした<wbr>群舞を、<span class="sb-nb">共に踊って</span>くださる<wbr>方を<wbr>募集します。<br/>
+    <p class="th-invite__p" data-sb-until="2026-11-29">プロローグと<wbr>第1幕を<wbr>中心とした<wbr>群舞を、<span class="sb-nb">共に踊って</span>くださる<wbr>方を<wbr>募集します。<br/>
       大人になってから<wbr>バレエを<wbr>始めた方も、一度離れてまた<wbr>踊りはじめた方も、現時点の<wbr>小学2年生以上の<wbr><span class="sb-nb">女の子・男の子も</span><wbr>歓迎します。<br/>
       妖精と<wbr>妖精の<wbr>お付きの<wbr>役も<wbr>募集します。</p>
-    <dl class="th-invite__dates">
-      <div><dt>応募受付</dt><dd><span class="sb-nb">2026年10月30日(金)</span> <span class="sb-nb">20:00から</span></dd></div>
-      <div class="th-invite__due"><dt>締切</dt><dd><span class="th-invite__pair"><span class="sb-nb">コールド・両方</span> <span class="sb-nb">11月28日(土)</span></span><span class="th-invite__pair"><span class="sb-nb">妖精・お付きの枠だけ</span> <span class="sb-nb">12月5日(土)</span></span></dd></div>
-      <div><dt>オーディション</dt><dd><span class="sb-nb">11月29日(日)</span>・<span class="sb-nb">12月6日(日)</span></dd></div>
+    <p class="th-invite__p" data-sb-from="2026-11-29" data-sb-until="2026-12-06" hidden><span class="sb-nb">コール・ド・バレエ</span>の<wbr>受付は、<wbr><span class="sb-nb">11月28日(土)で</span><wbr>締め切りました。<br/>
+      たくさんの<wbr>ご応募を、<wbr>ありがとうございました。<br/>
+      妖精と<wbr>妖精の<wbr>お付きの<wbr>役は、<wbr><span class="sb-nb">12月5日(土)まで</span><wbr>受け付けています。</p>
+    <p class="th-invite__p th-invite__p--solo" data-sb-from="2026-12-06" hidden>応募の<wbr>受付は、<wbr>すべて<wbr>終わりました。<br/>
+      たくさんの<wbr>ご応募を、<wbr>ありがとうございました。<br/>
+      オーディションの<wbr>結果は、<wbr><span class="sb-nb">オーディションから</span><wbr><span class="sb-nb">2週間以内に、</span><wbr>メールで<wbr>お知らせします。</p>
+    <dl class="th-invite__dates" data-sb-until="2026-12-06">
+      <div data-sb-until="2026-11-29"><dt>応募受付</dt><dd><span class="sb-nb">2026年10月30日(金)</span> <span class="sb-nb">20:00から</span></dd></div>
+      <div class="th-invite__due" data-sb-until="2026-11-29"><dt>締切</dt><dd><span class="th-invite__pair"><span class="sb-nb">コールド・両方</span> <span class="sb-nb">11月28日(土)</span></span><span class="th-invite__pair"><span class="sb-nb">妖精・お付きの枠だけ</span> <span class="sb-nb">12月5日(土)</span></span></dd></div>
+      <div class="th-invite__due" data-sb-from="2026-11-29" hidden><dt>締切</dt><dd><span class="sb-nb">12月5日(土)</span></dd></div>
+      <div data-sb-until="2026-11-29"><dt>オーディション</dt><dd><span class="sb-nb">11月29日(日)</span>・<span class="sb-nb">12月6日(日)</span></dd></div>
+      <div data-sb-from="2026-11-29" hidden><dt>オーディション</dt><dd><span class="sb-nb">12月6日(日)</span></dd></div>
     </dl>
     <a class="th-btn th-btn--velvet" href="audition.html">募集要項を見る <span aria-hidden="true">→</span></a>
   </div>
@@ -550,15 +561,29 @@
     <span class="th-prog__corners" aria-hidden="true"></span>
     <h2 id="next-title" class="th-h">これからの予定</h2>
     <ol class="th-timeline">
-      <li><span class="sb-timeline__when"><span class="sb-nb">2026年10月30日(金)〜</span></span><span class="sb-timeline__what"><span class="sb-nb">コール・ド・バレエ</span>の<wbr>応募を<wbr>受付中</span></li>
-      <li><span class="sb-timeline__when"><span class="sb-nb">2026年11月29日(日)</span></span><span class="sb-timeline__what">コールドの<wbr>オーディション</span></li>
-      <li><span class="sb-timeline__when"><span class="sb-nb">2026年12月6日(日)</span></span><span class="sb-timeline__what">妖精・妖精の<wbr>お付きの<wbr>オーディション</span></li>
+      <li data-sb-until="2026-11-29"><span class="sb-timeline__when"><span class="sb-nb">2026年10月30日(金)〜</span></span><span class="sb-timeline__what"><span class="sb-nb">コール・ド・バレエ</span>の<wbr>応募を<wbr>受付中</span></li>
+      <li data-sb-from="2026-11-29" data-sb-until="2026-12-06" hidden><span class="sb-timeline__when"><span class="sb-nb">〜2026年12月5日(土)</span></span><span class="sb-timeline__what">妖精・妖精の<wbr>お付きの<wbr>応募を<wbr>受付中</span></li>
+      <li data-sb-until="2026-11-30"><span class="sb-timeline__when"><span class="sb-nb">2026年11月29日(日)</span></span><span class="sb-timeline__what">コールドの<wbr>オーディション</span></li>
+      <li data-sb-until="2026-12-07"><span class="sb-timeline__when"><span class="sb-nb">2026年12月6日(日)</span></span><span class="sb-timeline__what">妖精・妖精の<wbr>お付きの<wbr>オーディション</span></li>
+      <li data-sb-from="2026-11-29" data-sb-until="2026-12-21" hidden><span class="sb-timeline__when"><span class="sb-nb">2026年12月</span></span><span class="sb-timeline__what">オーディションの<wbr>結果を、<wbr>メールで<wbr>お知らせ</span></li>
+      <li data-sb-from="2026-11-29" hidden><span class="sb-timeline__when"><span class="sb-nb">2027年2月〜</span></span><span class="sb-timeline__what">稽古が<wbr>はじまります</span></li>
       <li class="is-stage"><span class="sb-timeline__when"><span class="sb-nb">2027年8月4日(水)</span> <span class="sb-nb">18:30開演</span></span><span class="sb-timeline__what">本番　練馬文化センター 大ホール</span></li>
     </ol>
     <p class="th-next__note">公演の<wbr>新しい<wbr>お知らせは、<span class="sb-nb">YouTube「ちあこちゃんねる」</span>でも<wbr>お届けします。チャンネル登録を<wbr>して、通知（ベルの<wbr>マーク）を<wbr>オンに<wbr>しておくと、公開の時に<wbr>届きます。</p>
     <a href="https://www.youtube.com/@chiakochannel" target="_blank" rel="noopener" class="th-btn th-btn--velvet th-btn--tight">YouTube「ちあこちゃんねる」<span aria-hidden="true">→</span></a>
   </div>
 </section>
+<script>
+/* 受付の区切りの日で、募集の紙と予定の行を入れ替える（日本の日付）。data-sb-from の日から出し、data-sb-until の日から隠す */
+(function () {
+  var day = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  var els = document.querySelectorAll('[data-sb-from],[data-sb-until]');
+  for (var i = 0; i < els.length; i++) {
+    var from = els[i].getAttribute('data-sb-from'), until = els[i].getAttribute('data-sb-until');
+    els[i].hidden = !((!from || day >= from) && (!until || day < until));
+  }
+})();
+</script>
 
 </main>
 
