@@ -67,7 +67,14 @@ body .sb-foot__stars { display: none; }
 body .sb-foot__in { position: relative; max-width: 72rem; margin: 0 auto; padding: 0 24px; }
 @media (min-width: 768px) { body .sb-foot__in { padding: 0 48px; } }
 body .sb-foot__cols { display: grid; gap: 34px; margin: 0 0 44px; }
-@media (min-width: 768px) { body .sb-foot__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; } }
+/* 768px から横に3列（お問い合わせ・最新情報・応援）。列は中身の幅より狭くしない＝タブレットの縦でも1つだけ下に落ちない */
+@media (min-width: 768px) { body .sb-foot__cols { grid-template-columns: repeat(3, minmax(max-content, 1fr)); gap: 24px; } }
+@media (min-width: 900px) { body .sb-foot__cols { gap: 40px; } }
+/* スマホとタブレット（指で押す画面）: フッターのリンクは、指で押せる高さ（44px）を取る。スマホは、その分かたまりの間を少し詰める */
+@media (max-width: 767px) { body .sb-foot__cols { gap: 26px; } }
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  body a.sb-foot__main, body a.sb-foot__mail { display: inline-flex; align-items: center; min-height: 44px; }
+}
 body .sb-foot__label { margin: 0 0 10px; font-family: 'Cinzel', serif; font-weight: 400; font-size: 11px; letter-spacing: 0.16em; line-height: 1.6; color: #D9B567; }
 body .sb-foot__main { margin: 0; font-size: 14px; font-weight: 400; line-height: 1.8; letter-spacing: 0.04em; color: #F8EBD3; text-decoration: none; }
 body a.sb-foot__main:hover, body .sb-foot__mail:hover { opacity: .75; }
