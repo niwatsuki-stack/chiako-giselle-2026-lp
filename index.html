@@ -138,6 +138,14 @@
 <link rel="stylesheet" href="/css/sb-nemuri.css?v=20261124">
 
 <style>
+  /* いちばん下の教室への1行 */
+  body .sb-foot__studio { margin: 0 0 26px; font-size: 14px; line-height: 1.9; letter-spacing: .04em; color: rgba(243,230,205,.78); }
+  body .sb-foot__studio .k { display: inline-block; margin-right: 14px; font-size: 12px; }
+  body .sb-foot__studio a { color: #F8EBD3; text-decoration: none; border-bottom: 1px solid rgba(217,181,103,.55); padding-bottom: 2px; }
+  @media (max-width: 767px) {
+    body .sb-foot__studio .k { display: block; margin: 0 0 2px; }
+    body .sb-foot__studio a { display: inline-block; padding: 8px 0 4px; }
+  }
   /* このページだけの形（色と部品は css/sb-theater.css） */
   .th-band { padding: 34px 16px 50px; }
   /* スマホ: 写真を大きく見せる（左右の余白を詰める）。写真の説明は、ほかの文と同じ位置（端から 16px）に */
@@ -626,6 +634,7 @@
         <a class="sb-foot__main" href="/support.html"><span class="sb-nb">サポーター・パートナー募集</span></a>
       </div>
     </div>
+    <p class="sb-foot__studio"><span class="k">バレエを習いたい方へ</span><a href="https://ballet.confy.co.jp/"><span class="sb-nb">月島のバレエ教室</span> <span class="sb-nb">Ballet Studio CONFY</span></a></p>
     <div class="sb-foot__base">
       <p>&copy; 2026 株式会社CONFY. All rights reserved.</p>
       <p class="sb-foot__site"><span class="sb-nb">眠れる森の美女</span> <span class="sb-foot__tag">#shorts</span></p>
